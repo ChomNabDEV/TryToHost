@@ -3,46 +3,254 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+
+    <title>Thank You</title>
+
     <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
       body {
-        background-color: rgb(175, 129, 69);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(
+          135deg,
+          rgb(175, 129, 69),
+          rgb(111, 78, 40)
+        );
+
+        overflow: hidden;
       }
-      th {
-        background-color: rgb(12, 130, 130);
-        color: white;
-      }
-      table {
-        border: none;
-      }
-      td {
-        border: none;
-      }
-      .t1 {
-        background-color: gray;
-      }
-      .t2 {
+
+      /* Main Card */
+      .card {
+        width: 90%;
+        max-width: 500px;
+
         background-color: white;
+
+        padding: 45px 30px;
+
+        text-align: center;
+
+        border-radius: 20px;
+
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+        animation: showCard 0.8s ease;
+      }
+
+      /* Check Circle */
+      .check {
+        width: 90px;
+        height: 90px;
+
+        margin: 0 auto 25px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background-color: rgb(12, 130, 130);
+
+        border-radius: 50%;
+
+        color: white;
+
+        font-size: 50px;
+        font-weight: bold;
+
+        animation: pop 0.6s ease;
+      }
+
+      /* Title */
+      h1 {
+        color: rgb(12, 130, 130);
+
+        font-size: 36px;
+
+        margin-bottom: 15px;
+      }
+
+      /* Message */
+      p {
+        color: #555;
+
+        font-size: 18px;
+
+        line-height: 1.6;
+
+        margin-bottom: 25px;
+      }
+
+      /* Small message */
+      .message {
+        background-color: #f1f1f1;
+
+        padding: 15px;
+
+        border-radius: 10px;
+
+        color: #444;
+
+        font-size: 16px;
+      }
+
+      /* Footer */
+      .footer {
+        margin-top: 25px;
+
+        font-size: 14px;
+
+        color: #888;
+      }
+
+      /* Animation */
+      @keyframes showCard {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pop {
+        0% {
+          transform: scale(0);
+        }
+
+        70% {
+          transform: scale(1.15);
+        }
+
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Floating circles */
+      .circle {
+        position: absolute;
+
+        border-radius: 50%;
+
+        background-color: rgba(255, 255, 255, 0.1);
+
+        animation: float 6s infinite ease-in-out;
+      }
+
+      .circle1 {
+        width: 150px;
+        height: 150px;
+
+        top: 10%;
+        left: 5%;
+      }
+
+      .circle2 {
+        width: 220px;
+        height: 220px;
+
+        bottom: -50px;
+        right: 5%;
+
+        animation-delay: 2s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-25px);
+        }
+
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      /* Mobile */
+      @media (max-width: 500px) {
+        .card {
+          padding: 35px 20px;
+        }
+
+        h1 {
+          font-size: 30px;
+        }
+
+        p {
+          font-size: 16px;
+        }
+
+        .check {
+          width: 75px;
+          height: 75px;
+          font-size: 40px;
+        }
       }
     </style>
   </head>
+
   <body>
-    <table border="1" width="100%">
-      <tr>
-        <th>No</th>
-        <th>Name</th>
-        <th>Gender</th>
-      </tr>
-      <tr class="t1">
-        <td>001</td>
-        <td>Panha</td>
-        <td>Female</td>
-      </tr>
-      <tr class="t2">
-        <td>002</td>
-        <td>Panha</td>
-        <td>Female</td>
-      </tr>
-    </table>
+    <!-- Background Decorations -->
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+    <!-- Main Card -->
+    <div class="card">
+
+      <!-- Check Icon -->
+      <div class="check">
+        ✓
+      </div>
+
+      <!-- Title -->
+      <h1 id="title">
+        Thank You!
+      </h1>
+
+      <!-- Main Message -->
+      <p id="message">
+        Thank you for scanning the QR code.
+        We really appreciate your time and support.
+      </p>
+
+      <!-- Extra Message -->
+      <div class="message">
+        💙 Have a wonderful day!
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        My Bank Account
+      </div>
+
+    </div>
+
+    <script>
+      // Message shown when the page loads
+      const title = document.getElementById("title");
+      const message = document.getElementById("message");
+
+      // You can change these messages
+      title.textContent = "Thank You!";
+
+      message.textContent =
+        "Thank you for scanning our QR code. We really appreciate your time and support.";
+    </script>
   </body>
 </html>
